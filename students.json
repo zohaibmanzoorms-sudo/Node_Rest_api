@@ -1,0 +1,62 @@
+[
+  {
+    "id": 3,
+    "name": "Usman Malik",
+    "age": 22,
+    "gender": "Male",
+    "email": "usman@example.com",
+    "department": "Information Technology",
+    "semester": 6,
+    "marks": 75,
+    "grade": "B",
+    "isActive": true
+  },
+  {
+    "id": 4,
+    "name": "Fatima Iqbal",
+    "age": 19,
+    "gender": "Female",
+    "email": "fatima@example.com",
+    "department": "Computer Science",
+    "semester": 2,
+    "marks": 88,
+    "grade": "A",
+    "isActive": true
+  },
+  {
+    "id": 5,
+    "name": "Hamza Shah",
+    "age": 23,
+    "gender": "Male",
+    "email": "hamza@example.com",
+    "department": "Software Engineering",
+    "semester": 8,
+    "marks": 65,
+    "grade": "C",
+    "isActive": false
+  },
+  {
+    "id": 20,
+    "name": "Haider Ali",
+    "age": 25,
+    "gender": "Male",
+    "email": "haiderali@example.com",
+    "department": "Computer Science",
+    "semester": 8,
+    "marks": 90,
+    "grade": "A+",
+    "isActive": false
+  },
+  {
+    "id": 20,
+    "name": "Haider Ali",
+    "age": 25,
+    "gender": "Male",
+    "email": "haiderali@example.com",
+    "department": "Computer Science",
+    "semester": 8,
+    "marks": 90,
+    "grade": "A+",
+    "isActive": false
+  }
+]
