@@ -4,7 +4,7 @@ const path = require("path");
 const fs = require("fs");
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
-
+const jwt = require("jsonwebtoken");
 const app = express();
 const PORT = 3000;
 
@@ -73,21 +73,48 @@ app.post("/register", async(req, res)=>{
     email, 
     password: hashPwd 
   });
+  console.log("The user data registered on DB",newUser)
+
+  const userEmail = newUser.email
+  console.log("that user email on DB is :",userEmail )
+  let response = await User.findOne({userEmail})
+  if (!response){
+    return res.send("DB Error")
+  }
+  console.log("the data to be find on DB ",await response)
+//    userdata = {id:response.id  ,email :response.email, name: response.name}
+//   const token = jwt.sign(
+//   userdata,process.env.JWT_SECRET_KEY
+// )
   res.send("201, ok, user created successfully")
 
 })
 
 app.post("/login",async(req, res)=>{
   const {email, password } = req.body;
+  //Finding and checking Email
   let response = await User.findOne({email})
-  // console.log("The response is :",response)
+  //if no email found
   if (!response){
-      res.send("User not found!")
+      return res.send("User not found!")
   }
+  //if email found
+  console.log("The response is :",response)
+  //matching password
   let isMatch= await bcrypt.compare(password,response.password)
-  console.log(isMatch)
-})
+  //if password is matched
+  if(!isMatch){
+    return res.send("Invalid password")
+  }
+  userdata = {id:response.id  ,email :response.email, name: response.name}
+const token = jwt.sign(
+  userdata,process.env.JWT_SECRET_KEY
+)
 
+  console.log("the user data to be sent to front end is :",userdata)
+  res.send(token)
+  
+})
 
 app.get("/students" , async(req, res)=>{
   const allData = await Student.find({});
