@@ -7,9 +7,11 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const app = express();
 const PORT = 3000;
+const cors = require('cors');
 
 // let Student = require("./students.json");
 
+app.use(cors());
 app.use(express.json());
 // app.use( console.log("This is second most top middleware"))
 
@@ -75,18 +77,18 @@ app.post("/register", async(req, res)=>{
   });
   console.log("The user data registered on DB",newUser)
 
-  const userEmail = newUser.email
-  console.log("that user email on DB is :",userEmail )
-  let response = await User.findOne({userEmail})
+  email = newUser.email;
+  console.log("that user email on DB is :",email )
+  let response = await User.find({email})
   if (!response){
     return res.send("DB Error")
   }
   console.log("the data to be find on DB ",await response)
-//    userdata = {id:response.id  ,email :response.email, name: response.name}
-//   const token = jwt.sign(
-//   userdata,process.env.JWT_SECRET_KEY
-// )
-  res.send("201, ok, user created successfully")
+   userdata = {id:response.id  ,email :response.email, name: response.name}
+  const token = jwt.sign(
+  userdata,process.env.JWT_SECRET_KEY
+)
+  res.send(`201, ok, user created successfully ${token}`)
 
 })
 
@@ -111,9 +113,10 @@ const token = jwt.sign(
   userdata,process.env.JWT_SECRET_KEY
 )
 
+
   console.log("the user data to be sent to front end is :",userdata)
   res.send(token)
-  
+
 })
 
 app.get("/students" , async(req, res)=>{
